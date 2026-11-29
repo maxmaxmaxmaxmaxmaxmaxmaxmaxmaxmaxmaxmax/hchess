@@ -10,6 +10,7 @@ import com.earthmelon.render.meshes.MaterialMesh;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 
 import static java.lang.Math.cos;
 import static java.lang.Math.sin;
@@ -21,7 +22,7 @@ public class SceneObject {
 
     public Vector3f[] vertices;
     public float[] uvs;
-    public HashMap<Material, Integer> indices;
+    public HashMap<Material, List<Integer>> indices;
     public float[] normals;
 
     Transform transform;
@@ -46,7 +47,7 @@ public class SceneObject {
         HChess.SCENE_OBJECTS.put(id, this);
     }
 
-    public SceneObject(String id, Vector3f[] vertices, float[] uvs, HashMap<Material, Integer> indices, float[] normals) {
+    public SceneObject(String id, Vector3f[] vertices, float[] uvs, HashMap<Material, List<Integer>> indices, float[] normals) {
         this.id = id;
         this.vertices = vertices;
         this.uvs = uvs;
@@ -56,13 +57,24 @@ public class SceneObject {
         this.position = new Vector3f(calculateCentre(vertices, 0),calculateCentre(vertices, 1),calculateCentre(vertices, 2));
         this.transformedVertices = Arrays.copyOf(vertices, vertices.length);
 
-        this.meshes = new MaterialMesh[1];
-
-        meshes[0] = MeshFactory.createMesh(this).setTint(colour);
+        this.meshes = generateMeshes(vertices, uvs, indices, normals);
 
         attachTransform();
         if (HChess.SCENE_OBJECTS.containsKey(id)) throw new IllegalArgumentException("Duplicate id!");
         HChess.SCENE_OBJECTS.put(id, this);
+    }
+
+    private MaterialMesh[] generateMeshes(Vector3f[] vertices, float[] uvs, HashMap<Material, List<Integer>> indices, float[] normals) {
+        MaterialMesh[] meshes = new MaterialMesh[indices.size()];
+        Material[] orderedMaterials = indices.keySet().toArray(Material[]::new);
+
+        for (int i=0; i< meshes.length; i++) {
+            meshes[i] = MeshFactory.createMesh(ArrayUtils.toPrimitive(vertices),
+                    uvs,
+                    ArrayUtils.toPrimitive(indices.get(orderedMaterials[i]).toArray(Integer[]::new)),
+                    normals).setMaterial(orderedMaterials[i]);
+        }
+        return meshes;
     }
 
     private float calculateCentre(Vector3f[] vertices, int axis) {
@@ -100,7 +112,8 @@ public class SceneObject {
         position.plus(getTransform().getTranslation());
         if (!(this instanceof Light)) {
             applyTransformation(Arrays.copyOf(vertices, vertices.length));
-            meshes[0] = MeshFactory.createMesh(this).setTint(colour);
+            this.meshes = generateMeshes(transformedVertices, uvs, indices, normals);
+
         }
     }
 

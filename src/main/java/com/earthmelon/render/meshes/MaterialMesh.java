@@ -7,7 +7,7 @@ import com.earthmelon.render.shader.Tintable;
 
 public class MaterialMesh extends Mesh implements Renderable, Tintable {
 
-    private Colour colour = Colour.WHITE;
+    private Colour colour = Colour.RED;
 
     private Material material;
 

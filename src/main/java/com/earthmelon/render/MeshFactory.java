@@ -67,8 +67,7 @@ public class MeshFactory {
     }
 
     @Deprecated
-    public static MaterialMesh createMesh(float[] positions, float[] UVs, int[] indices) {
-        float[] normals = generateNormals(positions);
+    public static MaterialMesh createMesh(float[] positions, float[] UVs, int[] indices, float[] normals) {
         int vao = genVAO();
         storeData(0,3, positions);
         storeData(1,2,UVs);

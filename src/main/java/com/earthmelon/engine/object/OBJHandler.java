@@ -10,6 +10,7 @@ import java.io.*;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 public class OBJHandler {
 
@@ -23,7 +24,7 @@ public class OBJHandler {
 
         ArrayList<Vector3f> vertices = new ArrayList<>();
         ArrayList<Float> uvs = new ArrayList<>();
-        HashMap<Material, Integer> indices = new HashMap<>();
+        HashMap<Material, List<Integer>> indices = new HashMap<>();
         ArrayList<Vector3f> normals = new ArrayList<>();
         ArrayList<Float> indexedNormals = new ArrayList<>();
 
@@ -37,20 +38,20 @@ public class OBJHandler {
                     case "v" -> vertices.add(new Vector3f(Float.parseFloat(split[1]), Float.parseFloat(split[2]), Float.parseFloat(split[3])));
                     case "f" -> {
                         if (!split[1].contains("/")) {
-                            indices.put(current_material, Integer.parseInt(split[1]));
-                            indices.put(current_material, Integer.parseInt(split[2]));
-                            indices.put(current_material, Integer.parseInt(split[3]));
+                            indices.get(current_material).add(Integer.parseInt(split[1]));
+                            indices.get(current_material).add(Integer.parseInt(split[2]));
+                            indices.get(current_material).add(Integer.parseInt(split[3]));
                         }
                         for (int i=1; i<split.length; i++) {
                             String[] slashSplit = split[i].split("/");
                             if (i > 3) {
                                 String[] prev1 = split[i-1].split("/");
                                 String[] original = split[1].split("/");
-                                indices.put(current_material, Integer.parseInt(prev1[0])-1);
-                                indices.put(current_material, Integer.parseInt(slashSplit[0])-1);
-                                indices.put(current_material, Integer.parseInt(original[0])-1);
+                                indices.get(current_material).add(Integer.parseInt(prev1[0])-1);
+                                indices.get(current_material).add(Integer.parseInt(slashSplit[0])-1);
+                                indices.get(current_material).add(Integer.parseInt(original[0])-1);
                             } else {
-                                indices.put(current_material, Integer.parseInt(slashSplit[0])-1);
+                                indices.get(current_material).add(Integer.parseInt(slashSplit[0])-1);
                             }
                             if (slashSplit.length == 4) {
                                 Vector3f vectorNormal = normals.get(Integer.parseInt(slashSplit[3]));
@@ -75,6 +76,7 @@ public class OBJHandler {
                     case "usemtl" -> {
                         assert materials != null;
                         current_material = materials.get(split[1]);
+                        indices.put(current_material, new ArrayList<>());
                     }
                 }
 
@@ -92,8 +94,8 @@ public class OBJHandler {
     }
 
     private static HashMap<String, Material> generateMaterials(String fileName) {
-        File file = new File(FILE_PATH+fileName);
-        if (!file.exists()) return null;
+        File file = new File(fileName);
+        if (!file.exists()) throw new IllegalArgumentException();
 
         HashMap<String, Material> materials = new HashMap<>();
         Material current = null;
@@ -105,7 +107,7 @@ public class OBJHandler {
                 switch (split[0]) {
                     case "newmtl" -> {
                         current = new Material(split[1]);
-                        materials.put(split[0], current);
+                        materials.put(split[1], current);
                     }
                     case "Ka" -> {
                         assert current != null;
