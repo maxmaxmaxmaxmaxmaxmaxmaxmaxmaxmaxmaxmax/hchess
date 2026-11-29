@@ -1,18 +1,14 @@
 package com.earthmelon.render;
 
-import java.nio.FloatBuffer; //The buffers that the Vertex data is ultimately stored in
+import java.nio.FloatBuffer;
 import java.nio.IntBuffer;
 import java.util.ArrayList;
-import java.util.List; //List and ArrayLists are containers for storing data, in this case the VBO/VAO IDs
+import java.util.List;
 
-import com.earthmelon.engine.object.SceneObject;
-import com.earthmelon.engine.object.Triangle;
-import com.earthmelon.math.ArrayUtils;
 import com.earthmelon.math.Vector2f;
-import com.earthmelon.math.Vector3f;
 import com.earthmelon.render.meshes.MaterialMesh;
 import com.earthmelon.render.meshes.Mesh2D;
-import org.lwjgl.BufferUtils; //For creating the FloatBuffer
+import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL15;
 import org.lwjgl.opengl.GL20;
@@ -66,7 +62,6 @@ public class MeshFactory {
         GL15.glBufferData(GL15.GL_ELEMENT_ARRAY_BUFFER, buffer, GL15.GL_STATIC_DRAW);
     }
 
-    @Deprecated
     public static MaterialMesh createMesh(float[] positions, float[] UVs, int[] indices, float[] normals) {
         int vao = genVAO();
         storeData(0,3, positions);
@@ -77,33 +72,7 @@ public class MeshFactory {
         return new MaterialMesh(vao,indices.length);
     }
 
-    public static MaterialMesh createMesh(SceneObject object) {
-        int vao = genVAO();
-        storeData(0,3, ArrayUtils.toPrimitive(object.transformedVertices));
-        storeData(1,2,object.uvs);
-        storeData(2, 3, object.normals);
-        bindIndices(ArrayUtils.toPrimitive(object.indices.values().toArray(Integer[]::new)));
-        GL30.glBindVertexArray(0);
-        return new MaterialMesh(vao,object.indices.size());
-    }
 
-    public static float[] generateNormals(float[] positions) {
-        float[] normals = new float[positions.length];
-        Vector3f[] vectors = Vector3f.fromFloat(positions);
-        for (int i=0; i< vectors.length; i+=9) {
-            Vector3f normal = new Triangle(vectors[i / 3], vectors[i / 3 +1], vectors[i / 3 +2]).getNormal();
-            normals[i] = normal.getX();
-            normals[i+1] = normal.getY();
-            normals[i+2] = normal.getZ();
-            normals[i+3] = normal.getX();
-            normals[i+4] = normal.getY();
-            normals[i+5] = normal.getZ();
-            normals[i+6] = normal.getX();
-            normals[i+7] = normal.getY();
-            normals[i+8] = normal.getZ();
-        }
-        return normals;
-    }
 
     private static int genVAO() {
         int vao = GL30.glGenVertexArrays();

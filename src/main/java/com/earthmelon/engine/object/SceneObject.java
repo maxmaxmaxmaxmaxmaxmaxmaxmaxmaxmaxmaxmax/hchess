@@ -52,36 +52,25 @@ public class SceneObject {
         this.vertices = vertices;
         this.uvs = uvs;
         this.indices = indices;
-        this.normals = normals.length > 0 ? normals : MeshFactory.generateNormals(ArrayUtils.toPrimitive(vertices));
+        this.normals = normals.length > 0 ? normals : ObjectUtils.generateNormals(ArrayUtils.toPrimitive(vertices));
 
         this.position = new Vector3f(calculateCentre(vertices, 0),calculateCentre(vertices, 1),calculateCentre(vertices, 2));
         this.transformedVertices = Arrays.copyOf(vertices, vertices.length);
 
-        this.meshes = generateMeshes(vertices, uvs, indices, normals);
+        this.meshes = ObjectUtils.generateMeshes(vertices, uvs, indices, normals);
 
         attachTransform();
         if (HChess.SCENE_OBJECTS.containsKey(id)) throw new IllegalArgumentException("Duplicate id!");
         HChess.SCENE_OBJECTS.put(id, this);
     }
 
-    private MaterialMesh[] generateMeshes(Vector3f[] vertices, float[] uvs, HashMap<Material, List<Integer>> indices, float[] normals) {
-        MaterialMesh[] meshes = new MaterialMesh[indices.size()];
-        Material[] orderedMaterials = indices.keySet().toArray(Material[]::new);
 
-        for (int i=0; i< meshes.length; i++) {
-            meshes[i] = MeshFactory.createMesh(ArrayUtils.toPrimitive(vertices),
-                    uvs,
-                    ArrayUtils.toPrimitive(indices.get(orderedMaterials[i]).toArray(Integer[]::new)),
-                    normals).setMaterial(orderedMaterials[i]);
-        }
-        return meshes;
-    }
 
     private float calculateCentre(Vector3f[] vertices, int axis) {
         float centre = 0.0f;
 
         for (Vector3f vertex : vertices) {
-            centre += switch(axis) {
+            centre += switch (axis) {
                 case 0 -> vertex.getX();
                 case 1 -> vertex.getY();
                 case 2 -> vertex.getZ();
@@ -89,11 +78,6 @@ public class SceneObject {
             };
         }
         return centre / vertices.length;
-    }
-
-    private void setVertices(Vector3f[] vertices) {
-        this.vertices = vertices;
-        this.transformedVertices = new Vector3f[vertices.length];
     }
 
     public Transform getTransform() {
@@ -112,8 +96,7 @@ public class SceneObject {
         position.plus(getTransform().getTranslation());
         if (!(this instanceof Light)) {
             applyTransformation(Arrays.copyOf(vertices, vertices.length));
-            this.meshes = generateMeshes(transformedVertices, uvs, indices, normals);
-
+            this.meshes = ObjectUtils.generateMeshes(transformedVertices, uvs, indices, normals);
         }
     }
 
@@ -143,11 +126,4 @@ public class SceneObject {
     public MaterialMesh[] getMeshes() {
         return meshes;
     }
-
-    public SceneObject setColour(Colour colour) {
-        this.colour = colour;
-        return this;
-    }
-
-
 }
