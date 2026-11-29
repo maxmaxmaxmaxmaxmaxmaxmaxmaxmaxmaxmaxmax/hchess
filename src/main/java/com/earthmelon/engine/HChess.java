@@ -2,11 +2,15 @@ package com.earthmelon.engine;
 
 import com.earthmelon.engine.object.OBJHandler;
 import com.earthmelon.engine.object.SceneObject;
+import com.earthmelon.math.ArrayUtils;
 import com.earthmelon.math.Vector3f;
 import com.earthmelon.render.Colour;
+import com.earthmelon.render.MeshFactory;
 import com.earthmelon.render.Render;
 import org.lwjgl.glfw.GLFW;
+import org.lwjgl.opengl.GL30;
 
+import java.nio.IntBuffer;
 import java.util.HashMap;
 
 public class HChess {
@@ -57,6 +61,14 @@ public class HChess {
     private void loop() {
         Render render = new Render();
         while(!window.shouldClose()) {
+            // TODO: fix memory leak
+//            int[] oldVAOs = ArrayUtils.toPrimitive(MeshFactory.vaos.toArray(Integer[]::new));
+//            if (oldVAOs.length != 0) {
+//                GL30.glDeleteVertexArrays(oldVAOs);
+//                MeshFactory.vaos.clear();
+//            }
+            iphone.updateTransform();
+
             UIElement.calculateFrames();
 
             render.render();
@@ -67,6 +79,7 @@ public class HChess {
 
             window.update();
             render.cleanup();
+
         }
     }
 

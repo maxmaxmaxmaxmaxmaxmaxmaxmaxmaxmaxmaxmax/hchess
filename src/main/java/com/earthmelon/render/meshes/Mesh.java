@@ -2,6 +2,7 @@ package com.earthmelon.render.meshes;
 
 import com.earthmelon.render.MeshFactory;
 import com.earthmelon.render.Texture;
+import org.lwjgl.opengl.GL30;
 
 public abstract class Mesh {
 

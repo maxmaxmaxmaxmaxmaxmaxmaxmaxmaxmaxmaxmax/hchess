@@ -16,7 +16,7 @@ import org.lwjgl.opengl.GL30;
 
 public class MeshFactory {
     // Add to these so they get destroyed when program exits, apparently
-    private static List<Integer> vaos = new ArrayList<Integer>();
+    public static List<Integer> vaos = new ArrayList<Integer>();
     private static List<Integer> vbos = new ArrayList<Integer>();
     private static List<Integer> textures = new ArrayList<>();
 

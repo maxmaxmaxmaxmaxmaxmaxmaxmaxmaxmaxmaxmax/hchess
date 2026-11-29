@@ -3,6 +3,7 @@ package com.earthmelon.engine;
 import org.lwjgl.glfw.*;
 import org.lwjgl.opengl.GL;
 import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GLUtil;
 import org.lwjgl.system.MemoryStack;
 
 import java.nio.IntBuffer;
@@ -91,6 +92,10 @@ public class Window {
 
         GL.createCapabilities();
 
+        // Debug
+        GLFW.glfwWindowHint(GLFW.GLFW_OPENGL_DEBUG_CONTEXT, GLFW.GLFW_TRUE);
+        GLUtil.setupDebugMessageCallback();
+
         // Backface culling
         GL11.glEnable(GL11.GL_CULL_FACE);
         GL11.glFrontFace(GL11.GL_CCW);
@@ -100,7 +105,7 @@ public class Window {
 
         GL11.glEnable(GL11.GL_BLEND); // Enabled blending
         GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA); // selects blending method
-        GL11.glEnable(GL11.GL_ALPHA_TEST); // allows alpha channels or transperancy
+        GL11.glEnable(GL11.GL_ALPHA_TEST); // allows alpha channels or transparency
         GL11.glAlphaFunc(GL11.GL_GREATER, 0.1f); // sets aplha function
     }
 

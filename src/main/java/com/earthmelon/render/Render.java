@@ -2,6 +2,7 @@ package com.earthmelon.render;
 
 import com.earthmelon.engine.object.SceneObject;
 import com.earthmelon.engine.UIElement;
+import com.earthmelon.math.ArrayUtils;
 import com.earthmelon.render.meshes.Mesh;
 import com.earthmelon.render.meshes.Mesh2D;
 import com.earthmelon.render.shader.Shader;
@@ -24,6 +25,7 @@ public class Render {
     public void cleanup(){
         GL11.glClear(GL11.GL_COLOR_BUFFER_BIT|GL11.GL_DEPTH_BUFFER_BIT);
         GL11.glClearColor(1,1,1,1);
+
     }
 
     public void render() {
