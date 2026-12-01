@@ -62,11 +62,8 @@ public class HChess {
         Render render = new Render();
         while(!window.shouldClose()) {
             // TODO: fix memory leak
-//            int[] oldVAOs = ArrayUtils.toPrimitive(MeshFactory.vaos.toArray(Integer[]::new));
-//            if (oldVAOs.length != 0) {
-//                GL30.glDeleteVertexArrays(oldVAOs);
-//                MeshFactory.vaos.clear();
-//            }
+            int[] oldVAOs = ArrayUtils.toPrimitive(MeshFactory.vaos.toArray(Integer[]::new));
+
             iphone.updateTransform();
 
             UIElement.calculateFrames();
@@ -80,6 +77,11 @@ public class HChess {
             window.update();
             render.cleanup();
 
+            // glEnable/DisableAttribArray throws glError because of this, but leaks memory less?
+            if (oldVAOs.length != 0) {
+                GL30.glDeleteVertexArrays(oldVAOs);
+                MeshFactory.vaos.clear();
+            }
         }
     }
 
