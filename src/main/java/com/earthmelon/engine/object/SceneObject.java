@@ -1,5 +1,6 @@
 package com.earthmelon.engine.object;
 
+import com.earthmelon.engine.Camera;
 import com.earthmelon.engine.HChess;
 import com.earthmelon.engine.Light;
 import com.earthmelon.math.*;
@@ -99,7 +100,7 @@ public class SceneObject {
         for (int i=0; i< vaos.length; i++) {
             vaos[i] = meshes[i].getVaoID();
         }
-        if (!(this instanceof Light)) {
+        if (!(this instanceof Light || this instanceof Camera)) {
             applyTransformation(Arrays.copyOf(vertices, vertices.length));
             this.meshes = ObjectUtils.updateMeshes(transformedVertices, uvs, indices, normals, vaos);
         }

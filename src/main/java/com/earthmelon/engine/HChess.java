@@ -43,6 +43,7 @@ public class HChess {
     public void run() {
         window = Window.createWindow(1280, 800);
         Light light = new Light("light", new Vector3f(0.5f, 0.5f, 15f));
+        Camera camera = new Camera("camera", new Vector3f(0, 0, 0));
 //        teapot = OBJHandler.importFromOBJ("teapot", "teapot.obj").setColour(Colour.BLUE);
 //        teapot.getTransform().translate(new Vector3f(0, 0, -40));
         iphone = OBJHandler.importFromOBJ("iphone", "iphone_13_toilet.obj");

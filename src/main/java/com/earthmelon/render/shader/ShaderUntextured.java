@@ -36,10 +36,12 @@ public class ShaderUntextured extends Shader {
             int ambientColourLocation = GL20.glGetUniformLocation(programID, "ambient_colour");
             int specularColourLocation = GL20.glGetUniformLocation(programID, "specular_colour");
             int specularIntensityLocation = GL20.glGetUniformLocation(programID, "specular_intensity");
+            int cameraPosLocation = GL20.glGetUniformLocation(programID, "camera_position");
 
             GL20.glUniform3fv(ambientColourLocation, matmesh.getMaterial().getAmbientColour().values());
             GL20.glUniform3fv(specularColourLocation, matmesh.getMaterial().getSpecularColour().values());
             GL20.glUniform1f(specularIntensityLocation, matmesh.getMaterial().getSpecularHighlights());
+            GL20.glUniform3fv(cameraPosLocation, HChess.SCENE_OBJECTS.get("camera").position.values());
         }
 
         Vector3f lightpos = HChess.SCENE_OBJECTS.get("light").position;

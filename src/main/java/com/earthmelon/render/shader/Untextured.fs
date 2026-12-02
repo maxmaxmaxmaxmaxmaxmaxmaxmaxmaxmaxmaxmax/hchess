@@ -14,6 +14,8 @@ uniform vec3 ambient_colour;
 uniform vec3 specular_colour;
 uniform float specular_intensity;
 
+uniform vec3 camera_position;
+
 vec3 reflectAcrossNormal(vec3 vector, vec3 normal) {
     return vector - 2*dot(vector,normal)*-normal;
 }
@@ -24,7 +26,7 @@ void main(){
         float ks = .6;
 
         vec3 lt_direct_dir = normalize(lightPos-pass_position);
-        vec3 reflected = reflectAcrossNormal(normalize(-pass_position), -pass_normal);
+        vec3 reflected = reflectAcrossNormal(normalize(camera_position-pass_position), -pass_normal);
 
         vec3 direct_colour = vec3(tintColour.r, tintColour.g, tintColour.b);
 
