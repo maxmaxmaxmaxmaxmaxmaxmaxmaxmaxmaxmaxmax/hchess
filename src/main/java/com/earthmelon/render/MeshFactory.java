@@ -3,7 +3,9 @@ package com.earthmelon.render;
 import java.nio.FloatBuffer;
 import java.nio.IntBuffer;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import com.earthmelon.math.Vector2f;
 import com.earthmelon.render.meshes.MaterialMesh;
@@ -16,7 +18,7 @@ import org.lwjgl.opengl.GL30;
 
 public class MeshFactory {
     // Add to these so they get destroyed when program exits, apparently
-    public static List<Integer> vaos = new ArrayList<Integer>();
+    public static Set<Integer> vaos = new HashSet<>();
     private static List<Integer> vbos = new ArrayList<Integer>();
     private static List<Integer> textures = new ArrayList<>();
 
@@ -72,7 +74,15 @@ public class MeshFactory {
         return new MaterialMesh(vao,indices.length);
     }
 
-
+    public static MaterialMesh updateMesh(float[] positions, float[] UVs, int[] indices, float[] normals, int oldVAO) {
+        GL30.glBindVertexArray(oldVAO);
+        storeData(0,3, positions);
+        storeData(1,2,UVs);
+        storeData(2, 3, normals);
+        bindIndices(indices);
+        GL30.glBindVertexArray(0);
+        return new MaterialMesh(oldVAO,indices.length);
+    }
 
     private static int genVAO() {
         int vao = GL30.glGenVertexArrays();
@@ -118,6 +128,16 @@ public class MeshFactory {
         bindIndices(indices);
         GL30.glBindVertexArray(0);
         return new Mesh2D(vao, indices.length);
+    }
+
+    public static void deleteVBOs() {
+        int[] oldVBOs = new int[vbos.size()];
+        for (int i=0; i<oldVBOs.length; i++) {
+            oldVBOs[i] = vbos.get(i);
+        }
+        GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, 0);
+        GL15.glDeleteBuffers(oldVBOs);
+        vbos.clear();
     }
 
 }

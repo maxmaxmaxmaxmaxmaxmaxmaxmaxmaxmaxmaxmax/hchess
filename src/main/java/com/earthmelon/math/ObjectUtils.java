@@ -1,5 +1,6 @@
 package com.earthmelon.math;
 
+import com.earthmelon.engine.HChess;
 import com.earthmelon.engine.object.Material;
 import com.earthmelon.render.MeshFactory;
 import com.earthmelon.render.meshes.MaterialMesh;
@@ -18,6 +19,19 @@ public class ObjectUtils {
                     uvs,
                     ArrayUtils.toPrimitive(indices.get(orderedMaterials[i]).toArray(Integer[]::new)),
                     normals).setMaterial(orderedMaterials[i]);
+        }
+        return meshes;
+    }
+
+    public static MaterialMesh[] updateMeshes(Vector3f[] vertices, float[] uvs, HashMap<Material, List<Integer>> indices, float[] normals, int[] oldVAOs) {
+        MaterialMesh[] meshes = new MaterialMesh[indices.size()];
+        Material[] orderedMaterials = indices.keySet().toArray(Material[]::new);
+
+        for (int i=0; i< meshes.length; i++) {
+            meshes[i] = MeshFactory.updateMesh(ArrayUtils.toPrimitive(vertices),
+                    uvs,
+                    ArrayUtils.toPrimitive(indices.get(orderedMaterials[i]).toArray(Integer[]::new)),
+                    normals, oldVAOs[i]).setMaterial(orderedMaterials[i]);
         }
         return meshes;
     }

@@ -95,9 +95,13 @@ public class SceneObject {
 
     public void updateTransform() {
         position.plus(getTransform().getTranslation());
+        int[] vaos = new int[meshes.length];
+        for (int i=0; i< vaos.length; i++) {
+            vaos[i] = meshes[i].getVaoID();
+        }
         if (!(this instanceof Light)) {
             applyTransformation(Arrays.copyOf(vertices, vertices.length));
-            this.meshes = ObjectUtils.generateMeshes(transformedVertices, uvs, indices, normals);
+            this.meshes = ObjectUtils.updateMeshes(transformedVertices, uvs, indices, normals, vaos);
         }
     }
 

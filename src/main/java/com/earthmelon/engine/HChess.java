@@ -7,6 +7,7 @@ import com.earthmelon.math.Vector3f;
 import com.earthmelon.render.Colour;
 import com.earthmelon.render.MeshFactory;
 import com.earthmelon.render.Render;
+import com.earthmelon.render.meshes.Mesh;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.opengl.GL30;
 
@@ -61,8 +62,6 @@ public class HChess {
     private void loop() {
         Render render = new Render();
         while(!window.shouldClose()) {
-            // TODO: fix memory leak
-            int[] oldVAOs = ArrayUtils.toPrimitive(MeshFactory.vaos.toArray(Integer[]::new));
 
             iphone.updateTransform();
 
@@ -76,12 +75,6 @@ public class HChess {
 
             window.update();
             render.cleanup();
-
-            // glEnable/DisableAttribArray throws glError because of this, but leaks memory less?
-            if (oldVAOs.length != 0) {
-                GL30.glDeleteVertexArrays(oldVAOs);
-                MeshFactory.vaos.clear();
-            }
         }
     }
 

@@ -93,8 +93,8 @@ public class Window {
         GL.createCapabilities();
 
         // Debug
-        GLFW.glfwWindowHint(GLFW.GLFW_OPENGL_DEBUG_CONTEXT, GLFW.GLFW_TRUE);
-        GLUtil.setupDebugMessageCallback();
+//        GLFW.glfwWindowHint(GLFW.GLFW_OPENGL_DEBUG_CONTEXT, GLFW.GLFW_TRUE);
+//        GLUtil.setupDebugMessageCallback();
 
         // Backface culling
         GL11.glEnable(GL11.GL_CULL_FACE);
