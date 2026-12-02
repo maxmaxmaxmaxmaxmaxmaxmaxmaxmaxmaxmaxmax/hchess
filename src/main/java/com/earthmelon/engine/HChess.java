@@ -2,16 +2,10 @@ package com.earthmelon.engine;
 
 import com.earthmelon.engine.object.OBJHandler;
 import com.earthmelon.engine.object.SceneObject;
-import com.earthmelon.math.ArrayUtils;
 import com.earthmelon.math.Vector3f;
-import com.earthmelon.render.Colour;
-import com.earthmelon.render.MeshFactory;
 import com.earthmelon.render.Render;
-import com.earthmelon.render.meshes.Mesh;
 import org.lwjgl.glfw.GLFW;
-import org.lwjgl.opengl.GL30;
 
-import java.nio.IntBuffer;
 import java.util.HashMap;
 
 public class HChess {
@@ -36,6 +30,7 @@ public class HChess {
                 case GLFW.GLFW_KEY_S -> moveDir = new Vector3f(0, 0, -cameraMoveSpeed);
                 case GLFW.GLFW_KEY_Q -> moveDir = new Vector3f(0, cameraMoveSpeed, 0);
                 case GLFW.GLFW_KEY_E -> moveDir = new Vector3f(0, -cameraMoveSpeed, 0);
+                case GLFW.GLFW_KEY_1 -> SCENE_OBJECTS.get("light").getTransform().translate(new Vector3f(0.05f, 0, 0));
             }
 
             for (SceneObject object : SCENE_OBJECTS.values()) {
@@ -47,7 +42,7 @@ public class HChess {
 
     public void run() {
         window = Window.createWindow(1280, 800);
-        Light light = new Light("light", new Vector3f(0.5f, 0.5f, 5f));
+        Light light = new Light("light", new Vector3f(0.5f, 0.5f, 15f));
 //        teapot = OBJHandler.importFromOBJ("teapot", "teapot.obj").setColour(Colour.BLUE);
 //        teapot.getTransform().translate(new Vector3f(0, 0, -40));
         iphone = OBJHandler.importFromOBJ("iphone", "iphone_13_toilet.obj");

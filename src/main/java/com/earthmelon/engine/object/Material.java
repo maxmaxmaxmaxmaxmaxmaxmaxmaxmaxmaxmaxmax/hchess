@@ -1,5 +1,6 @@
 package com.earthmelon.engine.object;
 
+import com.earthmelon.math.Vector3f;
 import com.earthmelon.render.Colour;
 
 public class Material {
@@ -22,8 +23,8 @@ public class Material {
         this.name = name;
     }
 
-    public Colour getAmbientColour() {
-        return ambientColour;
+    public Vector3f getAmbientColour() {
+        return new Vector3f(ambientColour.getVector().getX(), ambientColour.getVector().getY(), ambientColour.getVector().getZ());
     }
 
     public void setAmbientColour(Colour ambientColour) {
@@ -70,8 +71,9 @@ public class Material {
         this.opticalDensity = opticalDensity;
     }
 
-    public Colour getSpecularColour() {
-        return specularColour;
+    public Vector3f getSpecularColour() {
+        return new Vector3f(specularColour.getVector().getX(), specularColour.getVector().getY(), specularColour.getVector().getZ());
+
     }
 
     public void setSpecularColour(Colour specularColour) {
