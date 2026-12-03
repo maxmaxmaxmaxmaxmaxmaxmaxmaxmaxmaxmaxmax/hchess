@@ -1,8 +1,7 @@
 package com.earthmelon.render;
 
 import com.earthmelon.engine.object.SceneObject;
-import com.earthmelon.engine.UIElement;
-import com.earthmelon.math.ArrayUtils;
+import com.earthmelon.engine.DebugMenu;
 import com.earthmelon.render.meshes.Mesh;
 import com.earthmelon.render.meshes.Mesh2D;
 import com.earthmelon.render.shader.Shader;
@@ -16,8 +15,6 @@ import org.lwjgl.opengl.GL30;
 
 import static com.earthmelon.engine.HChess.SCENE_OBJECTS;
 
-// Look at https://learnopengl.com/Getting-started/Hello-Triangle
-
 public class Render {
 
     Shader[] shaders = new Shader[]{new ShaderTextured(), new ShaderUntextured(), new Shader2D()};
@@ -30,7 +27,8 @@ public class Render {
     }
 
     public void render() {
-        render(UIElement.fpsCounter.getRenderables());
+        render(DebugMenu.fpsCounter.getRenderables());
+        render(DebugMenu.objPos.getRenderables());
         for (SceneObject obj : SCENE_OBJECTS.values()) {
             render(obj.getMeshes());
         }

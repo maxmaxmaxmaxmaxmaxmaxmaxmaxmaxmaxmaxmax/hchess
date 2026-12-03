@@ -60,6 +60,7 @@ public class Window {
         }
 
         GLFW.glfwSetFramebufferSizeCallback(window, resizeWindow);
+        GLFW.glfwSetInputMode(window, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_DISABLED);
         GLFW.glfwSetKeyCallback(window, (window, key, scancode, action, mods) -> HChess.calculateKeyInput(key, action));
 
         GLFW.glfwSetWindowSizeCallback(window,new GLFWWindowSizeCallback() {
@@ -69,6 +70,8 @@ public class Window {
                 aspectRatio = (float) width / height;
             }
         });
+
+        GLFW.glfwSetCursorPosCallback(window, (window, xpos, ypos) -> HChess.updateViewSpace(xpos, ypos));
 
         try(MemoryStack stack = stackPush()){
             IntBuffer pWidth = stack.mallocInt(1);

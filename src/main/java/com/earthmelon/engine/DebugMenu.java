@@ -2,9 +2,10 @@ package com.earthmelon.engine;
 
 import com.earthmelon.math.Vector2f;
 
-public class UIElement {
+public class DebugMenu {
 
     public static HTextBox fpsCounter = new HTextBox(new Vector2f(-1, 1), 0.15f, 0.15f);
+    public static HTextBox objPos = new HTextBox(new Vector2f(-0.85f, 1), 1.2f, 0.3f);
     static long time = System.currentTimeMillis();
     static int frames =0;
 
@@ -18,4 +19,8 @@ public class UIElement {
         }
     }
 
+    public static void update() {
+        calculateFrames();
+        objPos.setText(HChess.SCENE_OBJECTS.get("iphone").position.toString(), 0.05f);
+    }
 }

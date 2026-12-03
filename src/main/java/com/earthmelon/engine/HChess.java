@@ -2,6 +2,7 @@ package com.earthmelon.engine;
 
 import com.earthmelon.engine.object.OBJHandler;
 import com.earthmelon.engine.object.SceneObject;
+import com.earthmelon.math.Vector2f;
 import com.earthmelon.math.Vector3f;
 import com.earthmelon.render.Render;
 import org.lwjgl.glfw.GLFW;
@@ -13,6 +14,9 @@ public class HChess {
     // The window handle
     private static Window window;
     public static HashMap<String, SceneObject> SCENE_OBJECTS = new HashMap<>();
+
+    private static final Vector2f windowSize = new Vector2f(1280, 800);
+
 
     public static float cameraMoveSpeed = 1.5f;
 
@@ -31,17 +35,25 @@ public class HChess {
                 case GLFW.GLFW_KEY_1 -> SCENE_OBJECTS.get("light").getTransform().translate(new Vector3f(0.05f, 0, 0));
             }
 
-            for (SceneObject object : SCENE_OBJECTS.values()) {
-                object.getTransform().translate(moveDir);
-            }
+            Camera.getActiveCamera().getTransform().translate(moveDir);
         }
 
     }
 
+    public static void updateViewSpace(double xpos, double ypos) {
+        Camera.getActiveCamera().getTransform().rotate(new Vector3f((float) xpos / 100000, 0, 0));
+        Camera.getActiveCamera().getTransform().rotate(new Vector3f(0, (float) ypos / 100000, 0));
+    }
+
     public void run() {
-        window = Window.createWindow(1280, 800);
+        window = Window.createWindow((int) windowSize.getX(), (int) windowSize.getY());
+        GLFW.glfwSetCursorPos(window.window, 640, 400);
         Light light = new Light("light", new Vector3f(0.5f, 0.5f, 15f));
         Camera camera = new Camera("camera", new Vector3f(0, 0, 0));
+        Camera.setActiveCamera(camera);
+
+        camera.getTransform().rotate(new Vector3f(0f, 0.3f,0));
+
         iphone = OBJHandler.importFromOBJ("iphone", "iphone_13_toilet.obj");
         iphone.getTransform().translate(new Vector3f(0,0,-5));
 
@@ -55,11 +67,11 @@ public class HChess {
 
             iphone.updateTransform();
 
-            UIElement.calculateFrames();
+            DebugMenu.update();
 
             render.render();
 
-            iphone.getTransform().rotate(new Vector3f(0.01f, 0, 0.001f));
+            iphone.getTransform().rotate(new Vector3f(0, 0, 0));
 
             window.update();
             render.cleanup();

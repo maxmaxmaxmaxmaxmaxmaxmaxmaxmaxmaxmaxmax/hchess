@@ -8,5 +8,5 @@ uniform sampler2D textureSampler;
 uniform vec4 tintColour;
 
 void main(){
-	out_Colour = texture(textureSampler,pass_texCoords) * tintColour;
+	out_Colour = texture(textureSampler, pass_texCoords) * tintColour;
 }

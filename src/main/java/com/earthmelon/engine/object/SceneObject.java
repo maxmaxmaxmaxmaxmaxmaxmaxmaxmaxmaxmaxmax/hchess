@@ -30,6 +30,8 @@ public class SceneObject {
     Transform transform;
     public Vector3f[] transformedVertices;
 
+    public Vector3f[] viewVertices;
+
     MaterialMesh[] meshes;
     Colour colour = Colour.GREY;
 
@@ -58,6 +60,7 @@ public class SceneObject {
 
         this.position = new Vector3f(calculateCentre(vertices, 0),calculateCentre(vertices, 1),calculateCentre(vertices, 2));
         this.transformedVertices = Arrays.copyOf(vertices, vertices.length);
+        this.viewVertices = Arrays.copyOf(vertices, vertices.length);
 
         this.meshes = ObjectUtils.generateMeshes(vertices, uvs, indices, normals);
 
@@ -102,8 +105,32 @@ public class SceneObject {
         }
         if (!(this instanceof Light || this instanceof Camera)) {
             applyTransformation(Arrays.copyOf(vertices, vertices.length));
-            this.meshes = ObjectUtils.updateMeshes(transformedVertices, uvs, indices, normals, vaos);
+            viewVertices = convertToViewSpace(transformedVertices, Camera.getActiveCamera());
+            this.meshes = ObjectUtils.updateMeshes(viewVertices, uvs, indices, normals, vaos);
         }
+    }
+
+    private Vector3f[] convertToViewSpace(Vector3f[] transformedVertices, Camera activeCamera) {
+        ArrayList<Vector3f> rotated = new ArrayList<>();
+        float yaw = activeCamera.getTransform().getRotation().getX();
+        float pitch = activeCamera.getTransform().getRotation().getY();
+        float roll = activeCamera.getTransform().getRotation().getZ();
+
+        Matrix4f transformMatrix = new Matrix4f(new float[]{
+                (float) ((cos(roll) * cos(pitch))), (float) ((cos(roll)*sin(pitch)*sin(yaw)-sin(roll)*cos(yaw))), (float) (cos(roll)*sin(pitch)*cos(yaw)+sin(roll)*sin(yaw)), activeCamera.getTransform().getTranslation().getX(),
+                (float) (sin(roll)*cos(pitch)), (float) ((sin(roll)*sin(pitch)*sin(yaw)+cos(roll)*cos(yaw))), (float) ((sin(roll)*sin(pitch)*cos(yaw)-cos(roll)*sin(yaw))), activeCamera.getTransform().getTranslation().getY(),
+                (float) (-sin(pitch)), (float) (cos(pitch)*sin(yaw)), (float) ((cos(pitch)*cos(yaw))), activeCamera.getTransform().getTranslation().getZ(),
+                0,0,0,1
+        });
+
+        for (Vector3f point : transformedVertices) {
+            Vector4f homogenised = new Vector4f(point.minus(activeCamera.position), 1);
+            Vector4f transformed = transformMatrix.multiply(homogenised);
+            rotated.add(new Vector3f(transformed.getX() + activeCamera.position.getX(),
+                    transformed.getY() + activeCamera.position.getY(),
+                    transformed.getZ() + activeCamera.position.getZ()));
+        }
+        return rotated.toArray(Vector3f[]::new);
     }
 
     private void applyTransformation(Vector3f[] vertices) {
