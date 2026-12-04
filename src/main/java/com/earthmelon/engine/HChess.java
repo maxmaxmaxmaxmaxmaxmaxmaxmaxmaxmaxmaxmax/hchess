@@ -40,9 +40,12 @@ public class HChess {
 
     }
 
+    static Vector2f lastRotation = windowSize.divide(2);
+
     public static void updateViewSpace(double xpos, double ypos) {
-        Camera.getActiveCamera().getTransform().rotate(new Vector3f((float) xpos / 100000, 0, 0));
-        Camera.getActiveCamera().getTransform().rotate(new Vector3f(0, (float) ypos / 100000, 0));
+        Camera.getActiveCamera().getTransform().rotate(new Vector3f(0, (float) (xpos - lastRotation.getX()) / 1000, 0));
+        Camera.getActiveCamera().getTransform().rotate(new Vector3f((float) (ypos - lastRotation.getY()) / 1000, 0, 0));
+        lastRotation = new Vector2f((float) xpos, (float) ypos);
     }
 
     public void run() {
@@ -71,7 +74,7 @@ public class HChess {
 
             render.render();
 
-            iphone.getTransform().rotate(new Vector3f(0, 0, 0));
+            iphone.getTransform().rotate(new Vector3f(0.05f, 0.01f, 0.001f));
 
             window.update();
             render.cleanup();

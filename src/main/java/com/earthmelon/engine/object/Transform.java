@@ -57,6 +57,7 @@ public class Transform {
 
     public Transform translate(Vector3f translation) {
         this.translation = this.translation.plus(translation);
+        attachedObject.position = attachedObject.position.plus(translation);
         attachedObject.updateTransform();
         return this;
     }

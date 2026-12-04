@@ -98,7 +98,6 @@ public class SceneObject {
     }
 
     public void updateTransform() {
-        position.plus(getTransform().getTranslation());
         int[] vaos = new int[meshes.length];
         for (int i=0; i< vaos.length; i++) {
             vaos[i] = meshes[i].getVaoID();
@@ -124,11 +123,11 @@ public class SceneObject {
         });
 
         for (Vector3f point : transformedVertices) {
-            Vector4f homogenised = new Vector4f(point.minus(activeCamera.position), 1);
+            Vector4f homogenised = new Vector4f(point.plus(activeCamera.position), 1);
             Vector4f transformed = transformMatrix.multiply(homogenised);
-            rotated.add(new Vector3f(transformed.getX() + activeCamera.position.getX(),
-                    transformed.getY() + activeCamera.position.getY(),
-                    transformed.getZ() + activeCamera.position.getZ()));
+            rotated.add(new Vector3f(transformed.getX() - activeCamera.position.getX(),
+                    transformed.getY() - activeCamera.position.getY(),
+                    transformed.getZ() - activeCamera.position.getZ()));
         }
         return rotated.toArray(Vector3f[]::new);
     }

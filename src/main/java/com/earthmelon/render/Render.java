@@ -28,7 +28,9 @@ public class Render {
 
     public void render() {
         render(DebugMenu.fpsCounter.getRenderables());
-        render(DebugMenu.objPos.getRenderables());
+        render(DebugMenu.camPosition.getRenderables());
+        render(DebugMenu.camRotate.getRenderables());
+
         for (SceneObject obj : SCENE_OBJECTS.values()) {
             render(obj.getMeshes());
         }

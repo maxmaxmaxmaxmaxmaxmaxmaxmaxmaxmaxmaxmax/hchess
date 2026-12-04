@@ -61,6 +61,7 @@ public class Window {
 
         GLFW.glfwSetFramebufferSizeCallback(window, resizeWindow);
         GLFW.glfwSetInputMode(window, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_DISABLED);
+        GLFW.glfwSetInputMode(window, GLFW.GLFW_RAW_MOUSE_MOTION, GLFW.GLFW_TRUE);
         GLFW.glfwSetKeyCallback(window, (window, key, scancode, action, mods) -> HChess.calculateKeyInput(key, action));
 
         GLFW.glfwSetWindowSizeCallback(window,new GLFWWindowSizeCallback() {
