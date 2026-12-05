@@ -1,5 +1,6 @@
 package com.earthmelon.engine.object;
 
+import com.earthmelon.engine.HChess;
 import com.earthmelon.math.Vector3f;
 
 public class Transform {
@@ -56,12 +57,22 @@ public class Transform {
     }
 
     public Transform translate(Vector3f translation) {
-        this.translation = this.translation.plus(translation);
-        attachedObject.position = attachedObject.position.plus(translation);
+        boolean hasCollided = false;
         if (attachedObject instanceof PhysicsObject physicsObject) {
             for (int i=0; i<physicsObject.AABB.length; i++) {
                 physicsObject.AABB[i] = physicsObject.AABB[i].plus(translation);
             }
+            // Detect collision
+            for (SceneObject object : HChess.SCENE_OBJECTS.values()) {
+                if (object instanceof PhysicsObject physicsObject1 && object != physicsObject && physicsObject.isCollided(physicsObject1)) {
+                    hasCollided = true;
+                    break;
+                }
+            }
+        }
+        if (!hasCollided) {
+            this.translation = this.translation.plus(translation);
+            attachedObject.position = attachedObject.position.plus(translation);
         }
         attachedObject.updateTransform();
         return this;

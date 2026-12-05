@@ -32,7 +32,7 @@ public class PhysicsObject extends SceneObject {
                 minXYZ = new Vector3f(vertX, minXYZ.getY(), minXYZ.getZ());
             }
             if (vertX > maxXYZ.getX()) {
-                maxXYZ = new Vector3f(vertX, minXYZ.getY(), minXYZ.getZ());
+                maxXYZ = new Vector3f(vertX, maxXYZ.getY(), maxXYZ.getZ());
             }
 
             // Check y
@@ -40,7 +40,7 @@ public class PhysicsObject extends SceneObject {
                 minXYZ = new Vector3f(minXYZ.getX(), vertY, minXYZ.getZ());
             }
             if (vertY > maxXYZ.getY()) {
-                maxXYZ = new Vector3f(minXYZ.getX(), vertY, minXYZ.getZ());
+                maxXYZ = new Vector3f(maxXYZ.getX(), vertY, maxXYZ.getZ());
             }
 
             // Check z
@@ -48,7 +48,7 @@ public class PhysicsObject extends SceneObject {
                 minXYZ = new Vector3f(minXYZ.getX(), minXYZ.getY(), vertZ);
             }
             if (vertZ > maxXYZ.getZ()) {
-                maxXYZ = new Vector3f(minXYZ.getX(), minXYZ.getY(), vertZ);
+                maxXYZ = new Vector3f(maxXYZ.getX(), maxXYZ.getY(), vertZ);
             }
         }
 
@@ -62,10 +62,10 @@ public class PhysicsObject extends SceneObject {
         Vector3f minAABB = AABB[0];
         Vector3f maxAABB = AABB[7];
 
-        for (Vector3f vertex : other.AABB) {
-            if (vertex.getX() >= minAABB.getX() && vertex.getX() <= maxAABB.getX() &&
-                    vertex.getY() >= minAABB.getY() && vertex.getY() <= maxAABB.getY() &&
-                    vertex.getZ() >= minAABB.getZ() && vertex.getZ() <= maxAABB.getZ()) {
+        for (Vector3f boundingBoxPoint : other.AABB) {
+            if (boundingBoxPoint.getX() >= minAABB.getX() && boundingBoxPoint.getX() <= maxAABB.getX() &&
+                    boundingBoxPoint.getY() >= minAABB.getY() && boundingBoxPoint.getY() <= maxAABB.getY() &&
+                    boundingBoxPoint.getZ() >= minAABB.getZ() && boundingBoxPoint.getZ() <= maxAABB.getZ()) {
                 return true;
             }
         }

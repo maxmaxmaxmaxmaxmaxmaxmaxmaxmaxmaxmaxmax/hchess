@@ -106,14 +106,6 @@ public class SceneObject {
             vaos[i] = meshes[i].getVaoID();
         }
 
-        if (this instanceof PhysicsObject physicsObject) {
-            for (SceneObject object : HChess.SCENE_OBJECTS.values()) {
-                if (object instanceof PhysicsObject physicsObject1 && object != physicsObject) {
-                    System.out.println(physicsObject.isCollided(physicsObject1) + physicsObject.toString());
-                }
-            }
-        }
-
         if (!(this instanceof Light || this instanceof Camera)) {
             applyTransformation(Arrays.copyOf(vertices, vertices.length));
             viewVertices = convertToViewSpace(transformedVertices, Camera.getActiveCamera());

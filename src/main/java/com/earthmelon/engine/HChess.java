@@ -76,7 +76,7 @@ public class HChess {
                 object.updateTransform();
             }
 
-            iphone.getTransform().translate(new Vector3f(0,0,0.01f));
+            iphone.getTransform().translate(new Vector3f(0,0,0.1f));
 
             DebugMenu.update();
 
