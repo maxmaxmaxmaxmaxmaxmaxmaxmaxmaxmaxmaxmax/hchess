@@ -33,7 +33,6 @@ public class SceneObject {
     public Vector3f[] viewVertices;
 
     MaterialMesh[] meshes;
-    Colour colour = Colour.GREY;
 
     /**
      * Used for when there is no associated meshes.
@@ -51,7 +50,11 @@ public class SceneObject {
         HChess.SCENE_OBJECTS.put(id, this);
     }
 
-    public SceneObject(String id, Vector3f[] vertices, float[] uvs, HashMap<Material, List<Integer>> indices, float[] normals) {
+    /**
+     * Constructor to be called via OBJHandler.importFromOBJ()
+     * @param id is the unique identifier to reference the object later.
+     */
+    protected SceneObject(String id, Vector3f[] vertices, float[] uvs, HashMap<Material, List<Integer>> indices, float[] normals) {
         this.id = id;
         this.vertices = vertices;
         this.uvs = uvs;
@@ -102,6 +105,15 @@ public class SceneObject {
         for (int i=0; i< vaos.length; i++) {
             vaos[i] = meshes[i].getVaoID();
         }
+
+        if (this instanceof PhysicsObject physicsObject) {
+            for (SceneObject object : HChess.SCENE_OBJECTS.values()) {
+                if (object instanceof PhysicsObject physicsObject1 && object != physicsObject) {
+                    System.out.println(physicsObject.isCollided(physicsObject1) + physicsObject.toString());
+                }
+            }
+        }
+
         if (!(this instanceof Light || this instanceof Camera)) {
             applyTransformation(Arrays.copyOf(vertices, vertices.length));
             viewVertices = convertToViewSpace(transformedVertices, Camera.getActiveCamera());
@@ -157,5 +169,15 @@ public class SceneObject {
 
     public MaterialMesh[] getMeshes() {
         return meshes;
+    }
+
+    public PhysicsObject addPhysics() {
+        HChess.SCENE_OBJECTS.remove(id);
+        return new PhysicsObject(id, vertices, uvs, indices, normals);
+    }
+
+    @Override
+    public String toString() {
+        return id;
     }
 }

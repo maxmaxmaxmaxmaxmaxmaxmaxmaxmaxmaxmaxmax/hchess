@@ -58,6 +58,11 @@ public class Transform {
     public Transform translate(Vector3f translation) {
         this.translation = this.translation.plus(translation);
         attachedObject.position = attachedObject.position.plus(translation);
+        if (attachedObject instanceof PhysicsObject physicsObject) {
+            for (int i=0; i<physicsObject.AABB.length; i++) {
+                physicsObject.AABB[i] = physicsObject.AABB[i].plus(translation);
+            }
+        }
         attachedObject.updateTransform();
         return this;
     }

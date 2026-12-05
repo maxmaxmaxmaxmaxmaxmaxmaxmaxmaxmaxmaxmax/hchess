@@ -24,7 +24,7 @@ public class DebugMenu {
     public static void update() {
         calculateFrames();
         camRotate.setText(HChess.SCENE_OBJECTS.get("camera").getTransform().getRotation().toString(), 0.05f);
-        camPosition.setText(HChess.SCENE_OBJECTS.get("camera").position.toString(), 0.05f);
+        camPosition.setText(HChess.SCENE_OBJECTS.get("iphone").position.toString(), 0.05f);
 
     }
 }

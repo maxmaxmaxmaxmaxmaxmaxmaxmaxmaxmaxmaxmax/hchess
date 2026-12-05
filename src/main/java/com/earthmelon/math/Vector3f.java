@@ -30,6 +30,12 @@ public class Vector3f {
         this.z = z;
     }
 
+    public Vector3f(float value) {
+        this.x = value;
+        this.y = value;
+        this.z = value;
+    }
+
     public Vector3f plus(Vector3f vec) {
         return new Vector3f(x + vec.x, y + vec.y, z + vec.z);
     }

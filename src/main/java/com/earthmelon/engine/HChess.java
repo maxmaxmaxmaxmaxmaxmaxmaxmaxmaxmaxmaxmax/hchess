@@ -1,6 +1,7 @@
 package com.earthmelon.engine;
 
 import com.earthmelon.engine.object.OBJHandler;
+import com.earthmelon.engine.object.PhysicsObject;
 import com.earthmelon.engine.object.SceneObject;
 import com.earthmelon.math.Vector2f;
 import com.earthmelon.math.Vector3f;
@@ -20,7 +21,8 @@ public class HChess {
 
     public static float cameraMoveSpeed = 1.5f;
 
-    SceneObject iphone;
+    PhysicsObject iphone;
+    PhysicsObject iphone2;
 
     public static void calculateKeyInput(int key, int action) {
         Vector3f moveDir = new Vector3f(0,0,0);
@@ -59,8 +61,9 @@ public class HChess {
 
         camera.getTransform().rotate(new Vector3f(0f, 0.3f,0));
 
-        iphone = OBJHandler.importFromOBJ("iphone", "iphone_13_toilet.obj");
-        iphone.getTransform().translate(new Vector3f(0,0,-5));
+        iphone = OBJHandler.importFromOBJ("iphone", "iphone_13_toilet.obj").addPhysics();
+        iphone2 = OBJHandler.importFromOBJ("iphone2", "iphone_13_toilet.obj").addPhysics();
+        iphone.getTransform().translate(new Vector3f(0.01f,0.01f,-10));
 
         loop();
         window.terminate();
@@ -69,14 +72,17 @@ public class HChess {
     private void loop() {
         Render render = new Render();
         while(!window.shouldClose()) {
+            for (SceneObject object : SCENE_OBJECTS.values()) {
+                object.updateTransform();
+            }
 
-            iphone.updateTransform();
+            iphone.getTransform().translate(new Vector3f(0,0,0.01f));
 
             DebugMenu.update();
 
             render.render();
 
-            iphone.getTransform().rotate(new Vector3f(0.05f, 0.01f, 0.001f));
+//            iphone.getTransform().rotate(new Vector3f(0.05f, 0.01f, 0.001f));
 
             window.update();
             render.cleanup();
