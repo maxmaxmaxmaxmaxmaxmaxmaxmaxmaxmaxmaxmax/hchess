@@ -25,13 +25,14 @@ public class HChess {
     PhysicsObject iphone2;
 
     public static void calculateKeyInput(int key, int action) {
-        Vector3f moveDir = new Vector3f(0,0,0);
+        Vector3f moveDir = new Vector3f(0);
+        Vector3f rotateDir = Camera.getActiveCamera().getTransform().getRotation();
         if (action == GLFW.GLFW_PRESS || action == GLFW.GLFW_REPEAT) {
             switch (key) {
-                case GLFW.GLFW_KEY_A -> moveDir = new Vector3f(cameraMoveSpeed, 0, 0);
-                case GLFW.GLFW_KEY_D -> moveDir = new Vector3f(-cameraMoveSpeed, 0, 0);
-                case GLFW.GLFW_KEY_W -> moveDir = new Vector3f(0, 0, cameraMoveSpeed);
-                case GLFW.GLFW_KEY_S -> moveDir = new Vector3f(0, 0, -cameraMoveSpeed);
+                case GLFW.GLFW_KEY_A -> moveDir = new Vector3f((float) -Math.sin(rotateDir.getY() - Math.PI / 2), 0, (float) Math.cos(rotateDir.getY() - Math.PI / 2)).multiply(cameraMoveSpeed);
+                case GLFW.GLFW_KEY_D -> moveDir = new Vector3f((float) -Math.sin(rotateDir.getY() + Math.PI / 2), 0, (float) Math.cos(rotateDir.getY() + Math.PI / 2)).multiply(cameraMoveSpeed);
+                case GLFW.GLFW_KEY_W -> moveDir = new Vector3f((float) -Math.sin(rotateDir.getY()), 0, (float) Math.cos(rotateDir.getY())).multiply(cameraMoveSpeed);
+                case GLFW.GLFW_KEY_S -> moveDir = new Vector3f((float) Math.sin(rotateDir.getY()), 0, (float) -Math.cos(rotateDir.getY())).multiply(cameraMoveSpeed);
                 case GLFW.GLFW_KEY_Q -> moveDir = new Vector3f(0, cameraMoveSpeed, 0);
                 case GLFW.GLFW_KEY_E -> moveDir = new Vector3f(0, -cameraMoveSpeed, 0);
                 case GLFW.GLFW_KEY_1 -> SCENE_OBJECTS.get("light").getTransform().translate(new Vector3f(0.05f, 0, 0));
