@@ -43,14 +43,14 @@ public class HChess {
 
     }
 
-    static Vector2f lastRotation = windowSize.divide(2);
+    static Vector2f lastMousePos = windowSize.divide(2);
 
 
     // Todo: swap x and y in rotation calculations.
     public static void updateViewSpace(double xpos, double ypos) {
-        Camera.getActiveCamera().getTransform().rotate(new Vector3f(0, (float) (xpos - lastRotation.getX()) / 1000, 0));
-        Camera.getActiveCamera().getTransform().rotate(new Vector3f((float) (ypos - lastRotation.getY()) / 1000, 0, 0));
-        lastRotation = new Vector2f((float) xpos, (float) ypos);
+        Camera.getActiveCamera().getTransform().rotate(new Vector3f(0, (float) (xpos - lastMousePos.getX()) / 1000, 0));
+        Camera.getActiveCamera().getTransform().rotate(new Vector3f((float) (ypos - lastMousePos.getY()) / 1000, 0, 0));
+        lastMousePos = new Vector2f((float) xpos, (float) ypos);
     }
 
     public void run() {
