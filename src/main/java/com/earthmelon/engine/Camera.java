@@ -18,8 +18,9 @@ public class Camera extends SceneObject {
         return activeCamera;
     }
 
-    public static void setActiveCamera(Camera activeCamera) {
-        Camera.activeCamera = activeCamera;
+    public Camera setActiveCamera() {
+        Camera.activeCamera = this;
+        return this;
     }
 
 

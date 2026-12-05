@@ -56,10 +56,7 @@ public class HChess {
         window = Window.createWindow((int) windowSize.getX(), (int) windowSize.getY());
         GLFW.glfwSetCursorPos(window.window, 640, 400);
         Light light = new Light("light", new Vector3f(0.5f, 0.5f, 15f));
-        Camera camera = new Camera("camera", new Vector3f(0, 0, 0));
-        Camera.setActiveCamera(camera);
-
-        camera.getTransform().rotate(new Vector3f(0f, 0.3f,0));
+        Camera camera = new Camera("camera", new Vector3f(0, 0, 0)).setActiveCamera();
 
         iphone = OBJHandler.importFromOBJ("iphone", "iphone_13_toilet.obj").addPhysics();
         iphone2 = OBJHandler.importFromOBJ("iphone2", "iphone_13_toilet.obj").addPhysics();
@@ -81,8 +78,6 @@ public class HChess {
             DebugMenu.update();
 
             render.render();
-
-//            iphone.getTransform().rotate(new Vector3f(0.05f, 0.01f, 0.001f));
 
             window.update();
             render.cleanup();

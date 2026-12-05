@@ -69,11 +69,19 @@ public class Transform {
                     break;
                 }
             }
-        }
-        if (!hasCollided) {
+            if (!hasCollided) {
+                this.translation = this.translation.plus(translation);
+                attachedObject.position = attachedObject.position.plus(translation);
+            } else {
+                for (int i=0; i<physicsObject.AABB.length; i++) {
+                    physicsObject.AABB[i] = physicsObject.AABB[i].minus(translation);
+                }
+            }
+        } else {
             this.translation = this.translation.plus(translation);
             attachedObject.position = attachedObject.position.plus(translation);
         }
+
         attachedObject.updateTransform();
         return this;
     }
